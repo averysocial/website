@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Avery Heating & Plumbing | Gas & Heating Engineers — Essex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:    #1A2B4A;
+      --navy-2:  #152239;
+      --navy-3:  #0F1A2E;
+      --blue:    #2D5FA6;
+      --blue-lt: #3A74C8;
+      --cream:   #F5F2ED;
+      --cream-2: #EDE9E2;
+      --cream-3: #E4DFD6;
+      --ink:     #111827;
+      --muted:   #6B7280;
+      --white:   #FFFFFF;
+      --border:  #D6D0C7;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─────────────────────────────── */
+    header {
+      background: var(--navy);
+      padding: 0 5%;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      min-height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      padding: 14px 0;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      line-height: 1.05;
+    }
+
+    .logo-text small {
+      display: block;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600;
+      font-size: 0.55rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .header-phone {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      padding: 0 22px;
+      border-left: 1px solid rgba(255,255,255,0.1);
+      height: 100%;
+      transition: background 0.2s;
+    }
+
+    .header-phone:hover { background: rgba(255,255,255,0.06); }
+
+    .header-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      padding: 0 24px;
+      height: 100%;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .header-btn:hover { background: var(--blue-lt); }
+
+    /* ─── HERO ───────────────────────────────── */
+    .hero {
+      background: var(--navy);
+      padding: 70px 5% 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      display: block;
+      height: 60px;
+      background: var(--cream);
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+      margin-top: -1px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .hero-accent {
+      position: absolute;
+      top: 0; right: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--blue);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 64px;
+      align-items: end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy { padding-bottom: 80px; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue-lt);
+      margin-bottom: 20px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 7.5rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      margin-bottom: 28px;
+      animation: fadeUp 0.5s 0.08s ease both;
+    }
+
+    h1 .accent-line {
+      display: block;
+      color: var(--blue-lt);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 480px;
+      line-height: 1.75;
+      margin-bottom: 36px;
+      animation: fadeUp 0.5s 0.16s ease both;
+    }
+
+    .hero-sub strong { color: var(--white); font-weight: 700; }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      animation: fadeUp 0.5s 0.24s ease both;
+    }
+
+    .trust-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.03em;
+    }
+
+    .trust-chip svg { color: var(--blue-lt); flex-shrink: 0; }
+
+    /* ─── FORM CARD ───────────────────────────── */
+    .form-card {
+      background: var(--white);
+      border-top: 5px solid var(--blue);
+      padding: 36px 32px 32px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+      animation: fadeUp 0.5s 0.12s ease both;
+    }
+
+    .form-card h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .form-card > p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.95rem;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: #aaa; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+      background: var(--white);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 12px;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.12em;
+      padding: 15px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover { background: var(--blue); }
+
+    .form-note {
+      margin-top: 10px;
+      font-size: 0.73rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .success-message { display: none; text-align: center; padding: 28px 0; }
+    .success-message.visible { display: block; }
+
+    .success-icon {
+      width: 54px; height: 54px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .success-message h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .success-message p { font-size: 0.9rem; color: var(--muted); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── STATS BAR ───────────────────────────── */
+    .stats-bar {
+      background: var(--navy-3);
+      padding: 22px 5%;
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 10px 24px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-num span { color: var(--blue-lt); }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ─── SERVICES ───────────────────────────── */
+    .services {
+      padding: 80px 5%;
+      background: var(--cream);
+    }
+
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      letter-spacing: 0.03em;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 44px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 2px;
+      background: var(--cream-3);
+    }
+
+    .service-item {
+      background: var(--white);
+      padding: 28px 22px;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .service-item:hover {
+      border-bottom-color: var(--blue);
+      box-shadow: 0 8px 24px rgba(26,43,74,0.08);
+    }
+
+    .service-icon {
+      width: 38px; height: 38px;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+
+    .service-item h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .service-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+    /* ─── WHY AVERY ───────────────────────────── */
+    .why {
+      padding: 80px 5%;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .why .section-title { color: var(--white); }
+    .why .section-eyebrow { color: var(--blue-lt); }
+    .why .section-eyebrow::before { background: var(--blue-lt); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 2px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .why-item {
+      background: rgba(255,255,255,0.03);
+      padding: 30px 24px;
+      border-top: 3px solid transparent;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .why-item:hover {
+      background: rgba(255,255,255,0.07);
+      border-top-color: var(--blue);
+    }
+
+    .why-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: rgba(255,255,255,0.07);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .why-item h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .why-item p { font-size: 0.83rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+    /* ─── CTA BAND ────────────────────────────── */
+    .cta-band {
+      background: var(--blue);
+      padding: 50px 5%;
+      text-align: center;
+    }
+
+    .cta-band h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .cta-band p { font-size: 0.95rem; color: rgba(255,255,255,0.75); margin-bottom: 28px; }
+
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      background: var(--white);
+      color: var(--navy);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      padding: 14px 28px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--cream); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      background: transparent;
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      padding: 14px 28px;
+      border: 2px solid rgba(255,255,255,0.5);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    /* ─── AREAS ───────────────────────────────── */
+    .areas {
+      padding: 60px 5%;
+      background: var(--cream-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .areas-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .areas-right { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .area-tag {
+      padding: 8px 18px;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    footer {
+      background: var(--navy-3);
+      padding: 40px 5% 30px;
+    }
+
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 22px;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: var(--blue-lt); }
+
+    .footer-tagline { font-size: 0.78rem; color: rgba(255,255,255,0.35); margin-top: 4px; font-style: italic; }
+
+    .footer-contacts { display: flex; flex-direction: column; gap: 12px; }
+
+    .footer-contact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-contact:hover { color: var(--white); }
+    .footer-contact svg { color: var(--blue-lt); flex-shrink: 0; }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-copy { font-size: 0.73rem; color: rgba(255,255,255,0.2); }
+    .footer-areas { font-size: 0.73rem; color: rgba(255,255,255,0.2); }
+
+    /* ─── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero { padding-top: 50px; }
+      .hero-copy { padding-bottom: 0; }
+      h1 { font-size: clamp(3.5rem, 12vw, 5.5rem); }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 0 4%; }
+      .header-phone span { display: none; }
+      .stat { min-width: 100px; padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a class="logo" href="#">
+      <div class="logo-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C12 2 7 8.5 7 13a5 5 0 0010 0c0-4.5-5-11-5-11z"/><path d="M9 17.5C9 19.4 10.3 21 12 21s3-1.6 3-3.5"/></svg>
+      </div>
+      <div class="logo-text">
+        Avery Heating & Plumbing
+        <small>Essex · Suffolk · London</small>
+      </div>
+    </a>
+    <div class="header-right">
+      <a class="header-phone" href="tel:07891903362">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.56 6.56l1.45-1.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <span>07891 903362</span>
+      </a>
+      <a class="header-btn" href="#contact">
+        Get a Quote
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-accent"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">Gas &amp; Heating Engineers — Essex</div>
+        <h1>
+          Proper Work.
+          <span class="accent-line">No Shortcuts.</span>
+        </h1>
+        <p class="hero-sub">
+          <strong>27 years of hands-on experience</strong> in gas, boilers, and heating. Covering Essex, Suffolk &amp; London — for homeowners who want the job done right, first time.
+        </p>
+        <div class="trust-row">
+          <div class="trust-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            27+ Yrs Experience
+          </div>
+          <div class="trust-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Gas Safe Registered
+          </div>
+          <div class="trust-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Honest Pricing
+          </div>
+          <div class="trust-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Local & Trusted
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card" id="contact">
+        <h2>Get a Free Quote</h2>
+        <p>Tell us what you need — we'll call you back fast.</p>
+        <form id="leadForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="John Smith" required/>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="07xxx xxxxxx" required/>
+          </div>
+          <div class="form-group">
+            <label for="service">What Do You Need?</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Select a service…</option>
+              <option value="boiler-install">New Boiler Installation</option>
+              <option value="boiler-service">Boiler Service</option>
+              <option value="heating-system">Heating System Work</option>
+              <option value="gas-work">Gas Work</option>
+              <option value="plumbing">Heating Plumbing</option>
+              <option value="other">Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Anything Else? <span style="color:#aaa;font-size:0.9em;font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+            <textarea id="message" name="message" placeholder="Brief details about the job…"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            Request a Callback
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <p class="form-note">No obligation. We'll be in touch as soon as possible.</p>
+        </form>
+        <div class="success-message" id="successMsg">
+          <div class="success-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Message Received</h3>
+          <p>Thanks — David will call you back shortly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat">
+        <div class="stat-num">27<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Areas Covered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">No Corner Cutting</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1<span>st</span></div>
+        <div class="stat-label">Time Fix Focus</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="section-inner">
+      <p class="section-eyebrow">What We Do</p>
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-item">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          <h3>Boiler Installation</h3>
+          <p>Full new boiler installs done properly — from pipework to commissioning.</p>
+        </div>
+        <div class="service-item">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h3>Boiler Servicing</h3>
+          <p>Annual services to keep your boiler safe, efficient, and under warranty.</p>
+        </div>
+        <div class="service-item">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <h3>Heating Systems</h3>
+          <p>Full heating system installs, repairs, and upgrades for your home.</p>
+        </div>
+        <div class="service-item">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          <h3>Gas Work</h3>
+          <p>All gas pipework, connections, and installations. Safe and fully certified.</p>
+        </div>
+        <div class="service-item">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+          <h3>Heating Plumbing</h3>
+          <p>Radiators, pipework, cylinders — all plumbing tied to your heating system.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY AVERY -->
+  <section class="why">
+    <div class="section-inner" style="position:relative;z-index:1">
+      <p class="section-eyebrow">Why Choose Us</p>
+      <h2 class="section-title">The Avery Difference</h2>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <h4>27+ Years in the Trade</h4>
+          <p>Real experience earned on the job. A tradesman who's seen every situation and knows how to handle it.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <h4>No Corner Cutting</h4>
+          <p>Every job done to the proper standard. If it's not right, it doesn't go in. No exceptions.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <h4>Honest Advice</h4>
+          <p>Straight answers, not a sales pitch. If you don't need something, we'll tell you.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <h4>Local & Trusted</h4>
+          <p>Based in Essex, working mainly for homeowners. A reputation built job by job over nearly three decades.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <h2>Ready to Get Started?</h2>
+    <p>Call David directly or fill in the form above — we'll get back to you fast.</p>
+    <div class="cta-buttons">
+      <a class="btn-primary" href="tel:07891903362">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.56 6.56l1.45-1.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Call 07891 903362
+      </a>
+      <a class="btn-secondary" href="#contact">Get a Free Quote →</a>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section class="areas">
+    <div class="areas-inner">
+      <div>
+        <p class="section-eyebrow" style="margin-bottom:8px">Service Coverage</p>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:0.03em;color:var(--navy)">Where We Work</h2>
+      </div>
+      <div class="areas-right">
+        <span class="area-tag">Essex</span>
+        <span class="area-tag">Suffolk</span>
+        <span class="area-tag">London</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">Avery Heating <span>&</span> Plumbing</div>
+          <div class="footer-tagline">Proper work. No shortcuts. 27 years in the trade.</div>
+        </div>
+        <div class="footer-contacts">
+          <a class="footer-contact" href="tel:07891903362">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.56 6.56l1.45-1.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            07891 903362
+          </a>
+          <a class="footer-contact" href="mailto:david@averyheatingandplumbing.com">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            david@averyheatingandplumbing.com
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 Avery Heating & Plumbing Ltd. All rights reserved.</span>
+        <span class="footer-areas">Covering Essex · Suffolk · London</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('successMsg').classList.add('visible');
+    });
+  </script>
+
+</body>
+</html>
